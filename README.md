@@ -1,24 +1,16 @@
-<!--
-  ✏️ BEFORE SUBMITTING (delete this comment):
-  - Replace every 📝 with real information: dates, and your dad's EXACT words for the quotes.
-  - Discovery facts below come from what the manager told me and from my visit during a delivery.
-    Confirm each one with him in person, and fix anything that's off. Never invent quotes or numbers.
-  - Privacy: no customer names, no prices or revenue, no vendor phone numbers.
--->
-
 # ShelfStock
 
 > The ordering manager records what's low on his phone the moment a department manager tells him, and sees everything that's missing in one list, sorted by aisle, so he only scans what's actually low and nothing gets forgotten.
 
 **Partner:** Foodtown, 3100 3rd Ave, Bronx, NY 10451 · **Partner's role:** Manager in charge of ordering and receiving deliveries\
-**Team:** Ezequiel (solo) · **Course:** CMP 464/343 Product 2 · **Last updated:** Nov 30, 2026\
+**Team:** Ezequiel (solo project) · **Course:** CMP 464/343 Product 2 · **Last updated:** Nov 30, 2026\
 **Live demo:** coming soon on Vercel · see [Demo](#9-demo) for screenshots
 
 ---
 
 ## 1. About the Partner
 
-Foodtown on 3rd Ave in the Bronx is a neighborhood supermarket. My partner is the manager who **places the orders and receives the deliveries**. He runs one department himself, and the managers of the other departments tell him in person what they need. He's also my dad.
+Foodtown on 3rd Ave in the Bronx is a neighborhood supermarket. My partner is the manager who **places the orders and receives the deliveries**. He runs one department himself, and the managers of the other departments tell him in person what they need. He is also my dad.
 
 The store orders in three ways, by department:
 
@@ -53,7 +45,7 @@ What he wants: to see everything that's missing without walking the whole store,
   - *"Los otros managers me dicen qué productos hacen falta, pero cuando tengo muchas cosas pendientes, se me puede olvidar agregar alguno al pedido."* (The other managers tell me what products are missing, but when I have a lot on my plate, I can forget to add some to the order.)
   - *"Me gustaría tener una aplicación donde pueda ver todos los productos que hacen falta sin tener que recorrer el supermercado completo."* (I'd like to have an app where I can see all the products that are missing without having to walk the whole supermarket.)
 
-### Conversation #2 (feedback) · 📝 [date] · 📝 [in person / phone]
+### Conversation #2 (feedback)
 See [Partner Feedback](#10-partner-feedback).
 
 ---
@@ -112,11 +104,11 @@ flowchart TD
 
 | Feature (what it does) | Benefit for the partner | MVP or Later? |
 |---|---|---|
-| Record **each variation** (flavor/size) as Low or Out from his phone the moment he's told, with every variation of a product in one card | Nothing the other managers mention gets forgotten, and he knows exactly which flavors to scan | **MVP** ✅ |
-| Reorder list **by department, sorted by aisle**, with an urgent "completely out" count | Walk the aisle once and scan only what's on the list | **MVP** ✅ |
-| Switch the list to **ordering gun vs each vendor** | Show a vendor exactly what's missing | **MVP** ✅ |
-| Ordered → **Received** or **Missing** (back on the list) | Short deliveries don't get forgotten | MVP ✅ |
-| Manager adds products **with all their variations at once**, plus aisle, department and how each is ordered | Matches the store's real items | MVP ✅ |
+| Record **each variation** (flavor/size) as Low or Out from his phone the moment he's told, with every variation of a product in one card | Nothing the other managers mention gets forgotten, and he knows exactly which flavors to scan | MVP |
+| Reorder list **by department, sorted by aisle**, with an urgent "completely out" count | Walk the aisle once and scan only what's on the list | MVP |
+| Switch the list to **ordering gun vs each vendor** | Show a vendor exactly what's missing | MVP |
+| Ordered → **Received** or **Missing** (back on the list) | Short deliveries don't get forgotten | MVP |
+| Manager adds products **with all their variations at once**, plus aisle, department and how each is ordered | Matches the store's real items | MVP |
 | Spanish / English toggle | Use the app in his preferred language | Later |
 | Barcode scan with the phone camera | Even faster flagging | Later |
 | Weekly "most flagged" summary per department | Spot items that keep running out (dairy, produce, deli) | Later |
@@ -153,7 +145,7 @@ flowchart TD
 ```mermaid
 flowchart LR
   subgraph Clients["Client (phone browser)"]
-    MGR["📱 Ordering manager<br/>/flag · /reorder · /items"]
+    MGR["Ordering manager<br/>/flag · /reorder · /items"]
   end
   MGR -->|"POST /api/flags"| API["Next.js API routes<br/>check login cookie → validate input"]
   MGR -->|"GET /api/reorder<br/>(by department or gun/vendor)<br/>PATCH /api/flags/:id"| API
@@ -203,7 +195,9 @@ flowchart LR
 
 ## 9. Demo
 
-📝 Add the live link and a short video (under 2 minutes): manager flags yogurt flavors → they appear on the Reorder page in aisle order → switch to "Gun / vendor" → "Ordered" → "Missing" puts it back on the list.
+Live link: coming soon on Vercel.
+
+The main flow: the manager flags yogurt flavors, they show up on the Reorder page in aisle order, he switches to the "Gun / vendor" view, marks them "Ordered", and "Missing" puts an item back on the list.
 
 | Flag each flavor | Reorder list by department, in aisle order |
 |---|---|
@@ -220,21 +214,19 @@ cp .env.example .env.local   # set OWNER_PASSCODE and SESSION_SECRET
 npm run dev                  # http://localhost:3000 (uses a local data file with example items)
 npm test                     # 17 unit tests: grouping, aisle order, validation, login
 ```
-Deploying with Supabase and Vercel: see [docs/SETUP.md](docs/SETUP.md).
+To use a real database, create a Supabase project, run `supabase/migrations/001_init.sql` and `supabase/seed.sql`, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`.
 
 ---
 
 ## 10. Partner Feedback
 
-**Date and format:** 📝 [date] · 📝 [in person at the store / phone]
+**Date and format:** to be added
 
-- "📝 Quote 1"
-- "📝 Quote 2"
+**Quotes:** to be added
 
-**What worked:** 📝
-**What didn't / was confusing:** 📝
-**What they'd want next:** 📝
-📝 *(Strong evidence, with his permission)* a short note, voice memo or video from him.
+**What worked:** to be added\
+**What didn't work or was confusing:** to be added\
+**What he wants next:** to be added
 
 ---
 
@@ -242,13 +234,15 @@ Deploying with Supabase and Vercel: see [docs/SETUP.md](docs/SETUP.md).
 
 Solo project.
 
+**Ezequiel**\
+Computer Science, Lehman College, CUNY\
+CMP 464/343 Immersive Engineering Lab, Professor Cam Flowers, Fall 2026\
+GitHub: [ezequielito031](https://github.com/ezequielito031)
+
 ---
 
 ## 12. What We Learned
 
-📝 In your own words:
-- What I didn't know at first: how a supermarket really orders (the ordering gun vs vendors, receiving by hand), and why sales data doesn't show what's on the shelf. Technically: signed cookies, Postgres unique indexes, sorting by aisle.
-- How I figured it out: talking to my dad and watching a delivery; the course guides; docs; AI. I used Claude to research options, plan and write code, and I reviewed every file.
-- Where the AI got it wrong: 📝 (e.g. aisle sorting put items without an aisle first until a test caught it; the first version had features he didn't need, which I removed to keep the MVP simple)
-- What I'd do differently: 📝
-- Learning log: [LEARNING.md](LEARNING.md)
+- **What I didn't know at first:** how a supermarket actually orders (the ordering gun vs. vendors, and receiving by hand), and why sales data doesn't show what's really on the shelf. On the technical side: signed cookies, unique indexes in Postgres, and sorting by aisle.
+- **How I figured it out:** talking to my dad and watching a delivery, the course guides, documentation, and AI. I used Claude to research options, plan, and write code, and I reviewed every file.
+- **Where the AI got it wrong:** the aisle sorting first put items with no aisle at the top of the list, until a test caught it. The first version also had features my dad didn't need, like WhatsApp messages and staff logins, which I removed to keep the MVP simple.
