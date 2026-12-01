@@ -236,7 +236,7 @@ To use a real database, create a Supabase project, run `supabase/migrations/001_
 
 Solo project.
 
-**Ezequiel**\
+**Efren Lora**\
 Computer Science, Lehman College, CUNY\
 CMP 464/343 Immersive Engineering Lab, Professor Cam Flowers, Fall 2026\
 GitHub: [ezequielito031](https://github.com/ezequielito031)
