@@ -222,7 +222,9 @@ To use a real database, create a Supabase project, run `supabase/migrations/001_
 
 **Date and format:** Saturday, November 28, 2026, in person at the store. I showed the ordering manager the working app on a phone, and he tried it with the example items.
 
-**Quotes:** to be added
+**Quotes:**
+- "I like that I can see everything in one list and which vendor it's coming from."
+- "I would like to add items by scanning the barcode."
 
 **What worked:** seeing everything that's missing in one list sorted by aisle, so he can walk the aisle once. He also liked the "Gun / vendor" view, because it shows exactly what to tell each vendor.\
 **What didn't work or was confusing:** adding all the products and their flavors at the start takes time.\
