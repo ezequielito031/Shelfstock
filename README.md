@@ -3,7 +3,8 @@
 > The ordering manager records what's low on his phone the moment a department manager tells him, and sees everything that's missing in one list, sorted by aisle, so he only scans what's actually low and nothing gets forgotten.
 
 **Partner:** Foodtown, 3100 3rd Ave, Bronx, NY 10451 · **Partner's role:** Manager in charge of ordering and receiving deliveries\
-**Team:** Efren Lora· **Course:** CMP 464/343 Product 2 
+**Team:** Efren Lora · **Course:** CMP 464/343 Product 2 · **Last updated:** Dec 1, 2026\
+**Live demo:** not deployed yet, runs locally · see [Demo](#9-demo) for screenshots
 
 ---
 
@@ -44,8 +45,8 @@ What he wants: to see everything that's missing without walking the whole store,
   - *"Los otros managers me dicen qué productos hacen falta, pero cuando tengo muchas cosas pendientes, se me puede olvidar agregar alguno al pedido."* (The other managers tell me what products are missing, but when I have a lot on my plate, I can forget to add some to the order.)
   - *"Me gustaría tener una aplicación donde pueda ver todos los productos que hacen falta sin tener que recorrer el supermercado completo."* (I'd like to have an app where I can see all the products that are missing without having to walk the whole supermarket.)
 
-### Conversation #2 (feedback)
-See [Partner Feedback](#10-partner-feedback).
+### Conversation #2 (feedback) · Sat Nov 28, 2026 · in person at the store · with the ordering manager
+I showed him the working app, and he tried flagging items and the reorder list. See [Partner Feedback](#10-partner-feedback).
 
 ---
 
@@ -135,9 +136,9 @@ flowchart TD
 |---|---|---|
 | Front end / interface | **Next.js 15** (React, App Router), plain CSS, mobile-first | I used Next.js for Product 1; one project holds the UI and the API |
 | Back end / logic | **Next.js API routes**; the grouping and aisle sorting live in `lib/reorder.js` | My own code; checks the login and validates every request |
-| Data | **Supabase** (hosted PostgreSQL); a local JSON file in development | Relational data: sources → items (one row per variation) → flags. A unique index blocks duplicate flags. |
+| Data | A **local JSON file** (`.data/shelfstock.json`) for now. The code also supports **Supabase** (hosted PostgreSQL), and the schema is in `supabase/migrations/`. | Relational data: sources → items (one row per variation) → flags. In Postgres, a unique index blocks duplicate flags. |
 | Outside services / APIs | None | Everything runs in our own app and database, so there are no outside accounts or costs |
-| Hosting / where it runs | **Vercel** (free Hobby plan) | Deploys from GitHub and gives a live link |
+| Hosting / where it runs | Runs locally for now (`npm run dev`). Plan: **Vercel** (free Hobby plan). | Vercel deploys from GitHub and would give a live link |
 
 ### Architecture
 
@@ -148,8 +149,8 @@ flowchart LR
   end
   MGR -->|"POST /api/flags"| API["Next.js API routes<br/>check login cookie → validate input"]
   MGR -->|"GET /api/reorder<br/>(by department or gun/vendor)<br/>PATCH /api/flags/:id"| API
-  API --> DB[("Supabase Postgres<br/>sources · items · flags")]
-  subgraph Vercel["Hosted on Vercel"]
+  API --> DB[("Local JSON file now<br/>(Supabase Postgres later)<br/>sources · items · flags")]
+  subgraph Server["Next.js server (local for now, Vercel later)"]
     API
   end
 ```
@@ -165,7 +166,7 @@ flowchart LR
 **Security and privacy**
 - One manager passcode instead of user accounts, as MVP scope. After login, a cookie **signed with HMAC-SHA256** proves he's logged in; without the server's secret, nobody can make a valid one. Every page and API route checks it.
 - Every API route validates input (`lib/validate.js`).
-- All keys are in environment variables and none are in the repo (`.env.example` lists the names). The database key only exists on the server. Row Level Security is on, with no public access.
+- All keys are in environment variables and none are in the repo (`.env.example` lists the names). The database key only exists on the server. The Supabase schema turns on Row Level Security with no public access.
 - No prices, sales, revenue or customer data. Vendors are stored by type only, with no phone numbers.
 - Known limit: the login rate limit is per server instance, so it slows guessing but doesn't fully stop it.
 
@@ -194,7 +195,7 @@ flowchart LR
 
 ## 9. Demo
 
-Live link: coming soon on Vercel.
+Live link: not deployed yet. The app runs locally (see [Run it yourself](#run-it-yourself)).
 
 The main flow: the manager flags yogurt flavors, they show up on the Reorder page in aisle order, he switches to the "Gun / vendor" view, marks them "Ordered", and "Missing" puts an item back on the list.
 
@@ -219,13 +220,13 @@ To use a real database, create a Supabase project, run `supabase/migrations/001_
 
 ## 10. Partner Feedback
 
-**Date and format:** to be added
+**Date and format:** Saturday, November 28, 2026, in person at the store. I showed the ordering manager the working app on a phone, and he tried it with the example items.
 
 **Quotes:** to be added
 
-**What worked:** to be added\
-**What didn't work or was confusing:** to be added\
-**What he wants next:** to be added
+**What worked:** seeing everything that's missing in one list sorted by aisle, so he can walk the aisle once. He also liked the "Gun / vendor" view, because it shows exactly what to tell each vendor.\
+**What didn't work or was confusing:** adding all the products and their flavors at the start takes time.\
+**What he wants next:** barcode scanning with the phone camera, so he can flag an item by scanning it instead of searching for it.
 
 ---
 
