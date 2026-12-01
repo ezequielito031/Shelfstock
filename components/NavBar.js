@@ -15,6 +15,8 @@ export default function NavBar({ active }) {
 
   const links = [
     { key: "flag", href: "/flag", label: "Flag" },
+    { key: "reorder", href: "/reorder", label: "Reorder" },
+    { key: "items", href: "/items", label: "Items" },
   ];
 
   return (

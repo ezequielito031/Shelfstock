@@ -17,6 +17,6 @@ export const POST = handle(async (request) => {
     ? "Already ordered. It's on its way."
     : outcome.updated
       ? "Updated."
-      : "Saved to the list.";
+      : "Added to the reorder list.";
   return json({ flag: outcome.flag, message }, outcome.updated || outcome.alreadyOrdered ? 200 : 201);
 });

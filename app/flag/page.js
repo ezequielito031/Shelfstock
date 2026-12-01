@@ -11,7 +11,7 @@ export default async function FlagPage() {
       <NavBar active="flag" />
       <main>
         <h1>Running low?</h1>
-        <p className="muted">When a department manager tells you something is low, or you see it yourself, find the product and tap <b>Low</b> or <b>Out</b> on that flavor or size. It's saved right away, so nothing gets forgotten.</p>
+        <p className="muted">When a department manager tells you something is low, or you see it yourself, find the product and tap <b>Low</b> or <b>Out</b> on that flavor or size. It goes straight to the reorder list.</p>
         <FlagClient />
       </main>
     </>

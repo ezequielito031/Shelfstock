@@ -87,7 +87,7 @@ export default function FlagClient() {
 
       {loading && <p className="muted">Loading items…</p>}
       {!loading && products.length === 0 && (
-        <p className="muted">No items match.</p>
+        <p className="muted">No items match. Ask the manager to add it on the Items page.</p>
       )}
 
       {products.map((p) => (

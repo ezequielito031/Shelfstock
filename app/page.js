@@ -5,7 +5,7 @@ import LoginForm from "@/components/LoginForm";
 
 export default async function Home() {
   const session = await getSession();
-  if (session) redirect("/flag");
+  if (session) redirect("/reorder");
   return (
     <main className="login">
       <div className="brand">

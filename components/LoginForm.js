@@ -1,5 +1,5 @@
 "use client";
-// Manager passcode form. On success the server sets a cookie and we open the flag page.
+// Manager passcode form. On success the server sets a cookie and we open the reorder list.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -22,7 +22,7 @@ export default function LoginForm() {
     const data = await res.json();
     setBusy(false);
     if (!res.ok) return setMessage(data.error || "Couldn't log in.");
-    router.replace("/flag");
+    router.replace("/reorder");
     router.refresh();
   }
 

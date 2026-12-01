@@ -1,7 +1,7 @@
 {
   "name": "ShelfStock",
   "short_name": "ShelfStock",
-  "start_url": "/flag",
+  "start_url": "/reorder",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1f6f43",
