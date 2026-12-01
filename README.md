@@ -14,10 +14,6 @@
 **Team:** 📝 [Your name] (solo) · **Course:** CMP 464/343 Product 2 · **Last updated:** Nov 24, 2026
 **Live demo:** 📝 [Vercel URL] · see [Demo](#9-demo)
 
-### Progress
-- ✅ **v1 (this version):** manager login, and the **Flag** screen: every flavor and size of a product in one card, marked Low or Out in one tap and saved right away.
-- ⏳ **Next:** the **Reorder** list (by department, in aisle order), Ordered → Received / Missing for deliveries, and an **Items** page to add the store's real products.
-
 ---
 
 ## 1. About the Partner
@@ -116,11 +112,11 @@ flowchart TD
 
 | Feature (what it does) | Benefit for the partner | MVP or Later? |
 |---|---|---|
-| Record **each variation** (flavor/size) as Low or Out from his phone the moment he's told, with every variation of a product in one card | Nothing the other managers mention gets forgotten, and he knows exactly which flavors to scan | **MVP**: ✅ built (v1) |
-| Reorder list **by department, sorted by aisle**, with an urgent "completely out" count | Walk the aisle once and scan only what's on the list | **MVP**: ⏳ next |
-| Switch the list to **ordering gun vs each vendor** | Show a vendor exactly what's missing | **MVP**: ⏳ next |
-| Ordered → **Received** or **Missing** (back on the list) | Short deliveries don't get forgotten | MVP: ⏳ next |
-| Manager adds products **with all their variations at once**, plus aisle, department and how each is ordered | Matches the store's real items | MVP: ⏳ next |
+| Record **each variation** (flavor/size) as Low or Out from his phone the moment he's told, with every variation of a product in one card | Nothing the other managers mention gets forgotten, and he knows exactly which flavors to scan | **MVP** ✅ |
+| Reorder list **by department, sorted by aisle**, with an urgent "completely out" count | Walk the aisle once and scan only what's on the list | **MVP** ✅ |
+| Switch the list to **ordering gun vs each vendor** | Show a vendor exactly what's missing | **MVP** ✅ |
+| Ordered → **Received** or **Missing** (back on the list) | Short deliveries don't get forgotten | MVP ✅ |
+| Manager adds products **with all their variations at once**, plus aisle, department and how each is ordered | Matches the store's real items | MVP ✅ |
 | Spanish / English toggle | Use the app in his preferred language | Later |
 | Barcode scan with the phone camera | Even faster flagging | Later |
 | Weekly "most flagged" summary per department | Spot items that keep running out (dairy, produce, deli) | Later |
@@ -207,13 +203,13 @@ flowchart LR
 
 ## 9. Demo
 
-📝 Add the live link and a short video (under 2 minutes) once the reorder list is done.
+📝 Add the live link and a short video (under 2 minutes): manager flags yogurt flavors → they appear on the Reorder page in aisle order → switch to "Gun / vendor" → "Ordered" → "Missing" puts it back on the list.
 
-| Login | Flag each flavor |
+| Flag each flavor | Reorder list by department, in aisle order |
 |---|---|
-| <img src="docs/screenshots/1-login.png" width="280"> | <img src="docs/screenshots/2-staff-flag.png" width="280"> |
+| <img src="docs/screenshots/2-staff-flag.png" width="280"> | <img src="docs/screenshots/4-owner-reorder.png" width="280"> |
 
-More: [filter by department](docs/screenshots/3-staff-department.png)
+More: [login](docs/screenshots/1-login.png) · [filter by department](docs/screenshots/3-staff-department.png) · [list by gun / vendor](docs/screenshots/5-owner-by-source.png) · [items and ordering (desktop)](docs/screenshots/6-items-desktop.png)
 
 *Screenshots use example items (fake products), not the store's real data.*
 
@@ -222,8 +218,9 @@ More: [filter by department](docs/screenshots/3-staff-department.png)
 npm install
 cp .env.example .env.local   # set OWNER_PASSCODE and SESSION_SECRET
 npm run dev                  # http://localhost:3000 (uses a local data file with example items)
-npm test                     # unit tests for login and input validation
+npm test                     # 17 unit tests: grouping, aisle order, validation, login
 ```
+Deploying with Supabase and Vercel: see [docs/SETUP.md](docs/SETUP.md).
 
 ---
 
