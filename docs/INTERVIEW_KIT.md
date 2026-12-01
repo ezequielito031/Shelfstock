@@ -1,4 +1,4 @@
-# Interview Kit: conversations with the Foodtown ordering manager (Dad)
+# Interview Kit: conversations with the Foodtown ordering manager 
 
 The course needs **2 conversations, with at least 1 in person** (the feedback conversation counts as #2), with notes that include **numbers** and **quotes**. Treat it like a real client even though he's family: schedule it, take notes, follow up.
 
