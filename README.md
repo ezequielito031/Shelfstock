@@ -3,8 +3,7 @@
 > The ordering manager records what's low on his phone the moment a department manager tells him, and sees everything that's missing in one list, sorted by aisle, so he only scans what's actually low and nothing gets forgotten.
 
 **Partner:** Foodtown, 3100 3rd Ave, Bronx, NY 10451 · **Partner's role:** Manager in charge of ordering and receiving deliveries\
-**Team:** Ezequiel (solo project) · **Course:** CMP 464/343 Product 2 · **Last updated:** Nov 30, 2026\
-**Live demo:** coming soon on Vercel · see [Demo](#9-demo) for screenshots
+**Team:** Efren Lora· **Course:** CMP 464/343 Product 2 
 
 ---
 
