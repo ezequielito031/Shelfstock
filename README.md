@@ -9,7 +9,7 @@
 
 ## 1. About the Partner
 
-Foodtown on 3rd Ave in the Bronx is a neighborhood supermarket. My partner is the manager who **places the orders and receives the deliveries**. He runs one department himself, and the managers of the other departments tell him in person what they need. He is also my dad.
+Foodtown on 3rd Ave in the Bronx is a neighborhood supermarket. My partner is the manager who **places the orders and receives the deliveries**. He runs one department himself, and the managers of the other departments tell him in person what they need.
 
 The store orders in three ways, by department:
 
@@ -243,5 +243,5 @@ GitHub: [ezequielito031](https://github.com/ezequielito031)
 ## 12. What We Learned
 
 - **What I didn't know at first:** how a supermarket actually orders (the ordering gun vs. vendors, and receiving by hand), and why sales data doesn't show what's really on the shelf. On the technical side: signed cookies, unique indexes in Postgres, and sorting by aisle.
-- **How I figured it out:** talking to my dad and watching a delivery, the course guides, documentation, and AI. I used Claude to research options, plan, and write code, and I reviewed every file.
-- **Where the AI got it wrong:** the aisle sorting first put items with no aisle at the top of the list, until a test caught it. The first version also had features my dad didn't need, like WhatsApp messages and staff logins, which I removed to keep the MVP simple.
+- **How I figured it out:** talking with the ordering manager and watching a delivery, the course guides, documentation, and AI. I used Claude to research options, plan, and write code, and I reviewed every file.
+- **Where the AI got it wrong:** the aisle sorting first put items with no aisle at the top of the list, until a test caught it. The first version also had features the manager didn't need, like WhatsApp messages and staff logins, which I removed to keep the MVP simple.
